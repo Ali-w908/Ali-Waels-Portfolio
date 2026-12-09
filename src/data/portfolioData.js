@@ -186,92 +186,6 @@ export const portfolioData = {
         },
         {
           title: "4. Electronics, Sensing & Safety",
-          text: "The sensor suite includes an MPX5010DP differential pressure sensor across a custom 3D-printed Venturi tube (22 to 12 mm throat) for flow measurement, with a clever ADC trick using Arduino's internal 1.1V AREF for a 4.5× resolution boost (2.39 Pa/count). Dual BMP280 barometric sensors on I2C (0x76 for circuit, 0x77 for a a proof-of-concept assembly to test the gear engagement, linear-to-rotary ratchet mechanics, and blade rotation. The final 3D printed prototype successfully generated sustained airflow via a single ergonomic squeeze action.",
-          media: [
-            { type: "image", src: "/media/projects/cooling-fan/finalprototype.jpeg", caption: "Final 3D Printed Assembly" }
-          ]
-        }
-      ]
-    },
-    {
-      id: "control-room",
-      title: "Control Room Environmental Monitoring System",
-      role: "Hardware Designer & Integrator",
-      date: "Spring 2026",
-      association: "Cairo University",
-      description: "A fully integrated environmental monitoring system for industrial control rooms, featuring an active FSM alarm logic, an ESP32 microcontroller, I2C UI, and a custom CAD enclosure.",
-      theAsk: "Design and prototype a monitoring system for a factory control room to track temperature and humidity. Provide a clear audiovisual alarm if conditions exceed safe, user-defined setpoints to prevent system downtime and hardware damage.",
-      theResult: "Successfully built and integrated a complete mechatronic system with a custom software low-pass filter to overcome digital signal corruption, robust FSM alarm logic, and a professionally laser-cut CAD enclosure.",
-      techStack: ["ESP32", "C++", "SolidWorks", "Fritzing", "I2C", "PCB Assembly", "Signal Processing (EMA)"],
-      skills: ["Embedded Systems", "CAD/SolidWorks", "Hardware Filtering", "Finite State Machines (FSM)", "Industrial Safety", "System Integration"],
-      repo: "",
-      image: "/media/projects/control-room/Control-Room7.jpg",
-      sections: [
-        {
-          title: "1. Hardware Architecture & Breadboard Validation",
-          text: "The system features a DHT11 environmental sensor, a 16x2 I2C LCD, a 4x3 matrix keypad, and an active alarm interface managed via a 5V relay module driving the buzzer and alert lamp. Before committing to a permanent soldered assembly, the entire project was rigorously implemented and tested on a standard solderless breadboard.",
-          media: [
-            { type: "image", src: "/media/projects/control-room/Schematic-View.PNG", caption: "System Schematic Diagram" },
-            { type: "image", src: "/media/projects/control-room/Component-Wiring-View.PNG", caption: "Hardware Wiring and Layout" }
-          ]
-        },
-        {
-          title: "2. The Signal Filtering Challenge",
-          text: "Initially, we planned to utilize a passive RC Low-Pass filter to smooth the sensor signal and remove high-frequency electrical noise. However, because the DHT11 utilizes a proprietary digital 1-wire communication protocol, implementing a hardware capacitor fundamentally corrupted the signal integrity by \"rounding off\" the sharp square waves.\n\nTo overcome this, we designed a custom Software Low-Pass Filter — specifically an Exponential Moving Average (EMA). By heavily weighing the historical data (90%) relative to new incoming data (10%), the software absorbs sudden, unrealistic thermal spikes, ensuring the alarm logic operates robustly without triggering false positives."
-        },
-        {
-          title: "3. Voltage Drop Analysis",
-          text: "When extending sensor wiring 5 meters into the field, voltage drop across the copper wire must be evaluated. We used high-quality 0.5mm² copper wire. Calculating for a total 10-meter round trip, the resistance is 0.39Ω.\n\nWith the DHT11 peak current at 2.5mA, the total voltage drop was 0.000975V (less than 1mV). By supplying a stable 5V input from an LM2596 Buck Converter, the delivered voltage remains comfortably within the required operating range of 3.5V to 5.5V. This proved that mechanical durability, rather than electrical resistance, dictates the wire choice."
-        },
-        {
-          title: "4. CAD Enclosure & Final Assembly",
-          text: "A professional system requires robust physical housing. Utilizing SolidWorks, we engineered a comprehensive mechanical enclosure utilizing wood finger joints. The DXF files were sent for precise laser cutting of the panels, which securely mount the LCD, keypad, buzzer, and internal MCU board while offering professional access to sensor headers.\n\nFollowing successful breadboard validation, the components were rigorously transferred to a Veroboard PCB and placed into the final housing.",
-          media: [
-            { type: "image", src: "/media/projects/control-room/CADDesign1.png", caption: "3D CAD Housing Design" },
-            { type: "image", src: "/media/projects/control-room/CADDesign2.png", caption: "CAD Housing Assembly - Back View" },
-            { type: "image", src: "/media/projects/control-room/Control-Room2.jpg", caption: "Final Assembled Prototype" },
-            { type: "image", src: "/media/projects/control-room/Control-Room7.jpg", caption: "Final Assembled Prototype" }
-          ]
-        }
-      ]
-    },
-    {
-      id: "bvm-ventilator",
-      title: "ML Enhanced BVM Smart Emergency Ventilator",
-      role: "Cross-Functional Team Lead",
-      date: "Sept 2025 - Jul 2026",
-      association: "Cairo University - Graduation Project",
-      description: "A Machine Learning enhanced smart emergency ventilator that automates a standard BVM to deliver consistent, safe, and intelligent ventilation. Features PCV, VCV, and Assist Control modes with real-time waveform display, edge ML breath classification, and sub-millisecond hardware safety cutoffs.",
-      theAsk: "Design and build a fully autonomous emergency ventilator by automating a standard BVM, integrating real-time sensor feedback, ML-driven breath classification, and safety-critical firmware, all at a fraction of commercial ICU ventilator costs.",
-      theResult: "Delivered a working prototype providing PCV, VCV, and Assist Control ventilation modes with real-time waveform display, edge ML inference with 0.985 AUC for breath classification (Normal, Obstructive, Restrictive), and sub-millisecond hardware E-Stop, which we planned to validate through continuous 10-hour endurance testing. Awarded A- after a rigorous 1-hour technical thesis defense.",
-      techStack: ["Embedded C/C++", "Machine Learning", "Raspberry Pi 4", "Arduino", "TFLite", "Qt 6", "Embedded Linux", "S-Curve Motion Profiling", "DSP Filters", "I2C", "USB Serial"],
-      skills: ["Embedded C/C++", "Machine Learning", "Motor Control", "DSP", "Medical Devices", "Team Leadership", "Safety-Critical Systems", "System Architecture"],
-      repo: "https://github.com/Smart-E-Vent-26/Smart-E-Vent-Software",
-      video: "/media/projects/bvm-ventilator/Project-inExpo-Preview-Video.mp4",
-      sections: [
-        {
-          title: "1. The Problem: Why Manual Ventilation Fails",
-          text: "Manual ventilation using a Bag-Valve-Mask (BVM) during ICU surges or patient transport demands continuous human pumping, causing rapid operator fatigue, inconsistent tidal volume delivery, uncontrolled airway pressures, and risk of barotrauma. Full-featured commercial ICU ventilators cost $10,000-$50,000+ and are often unavailable in resource-limited settings or mass-casualty crises.\n\nOur mission: transform a standard low-cost BVM into an autonomous, ML-enhanced emergency ventilator that delivers ICU-grade safety features at a fraction of the cost."
-        },
-        {
-          title: "2. System Architecture",
-          text: "The system uses a master-slave topology with deliberate isolation: a Raspberry Pi 4 handles the Qt GUI, real-time waveforms, and TFLite ML inference, while an Arduino Nano runs the safety-critical 100 Hz FSM control loop, motor kinematics, and sensor processing. They communicate over USB Serial at 115200 baud. This intentional decoupling ensures a UI crash can never interrupt patient ventilation.\n\nA hardwired Emergency Stop button is physically wired in series with the motor driver's enable line. Pressing E-Stop cuts motor power in <1 ms at the hardware level, completely independent of software state.",
-          media: [
-            { type: "image", src: "/media/projects/bvm-ventilator/Communication-Circuit-Architechture.png", caption: "Communication & Circuit Architecture" }
-          ]
-        },
-        {
-          title: "3. Mechanical Design & Actuation",
-          text: "We evaluated 6 distinct compression mechanisms (Rack & Pinion, Geared Cam, Double Rack, Self-Centering Gripper, Webbing Strap, Cam Follower) using a weighted decision matrix scoring response time, size, noise, bag fixation, torque load, and compression speed. The self-centering gripper mechanism scored highest at 83/100.\n\nTorque analysis confirmed the NEMA 23 closed-loop stepper motor (3.1 N·m) operates at only 46.5% utilization against worst-case bag resistance (150 N at 40 cmH₂O with safety factor 2.0), providing a 53.5% safety margin. Stroke calibration yields ~6 mm of linear compression per 100 mL of delivered volume, covering the full 200-800 mL tidal volume range.",
-          media: [
-            { type: "image", src: "/media/projects/bvm-ventilator/Mechanisms-Comparison.png", caption: "6 Candidate Mechanisms Evaluated" },
-            { type: "image", src: "/media/projects/bvm-ventilator/Mechanisms-Desicion-Matrix.png", caption: "Weighted Decision Matrix" },
-            { type: "image", src: "/media/projects/bvm-ventilator/Mechanism-IsometricView.png", caption: "CAD Isometric View - Selected Mechanism" },
-            { type: "image", src: "/media/projects/bvm-ventilator/Mechanism-Parts.png", caption: "Assembled Mechanism with Labeled Components" }
-          ]
-        },
-        {
-          title: "4. Electronics, Sensing & Safety",
           text: "The sensor suite includes an MPX5010DP differential pressure sensor across a custom 3D-printed Venturi tube (22 to 12 mm throat) for flow measurement, with a clever ADC trick using Arduino's internal 1.1V AREF for a 4.5× resolution boost (2.39 Pa/count). Dual BMP280 barometric sensors on I2C (0x76 for circuit, 0x77 for ambient) provide gauge pressure via differential subtraction with ±0.12 cmH₂O accuracy. Dual AT3503 Hall effect sensors provide absolute home and forward-limit referencing.\n\nPower is supplied by a Mean Well LRS-350-36 PSU (350W) through dual isolated LM2596S buck converters: one dedicated rail for the Raspberry Pi 4, one for the Arduino and sensor suite. Safety hardware includes an 85dB piezo alarm, tri-color status LEDs, a crowbar overvoltage protection circuit (SCR + Zener), and the hardwired E-Stop.",
           media: [
             { type: "image", src: "/media/projects/bvm-ventilator/Complete-Component-View.png", caption: "Complete System Wiring Diagram" },
@@ -445,34 +359,34 @@ export const portfolioData = {
       role: "Mechatronics Engineer",
       date: "Apr 2026 – May 2026",
       association: "Cairo University",
-      description: "Engineered a 4-DOF custom robotic arm with a closed-loop PID-controlled gripper, combining precision pick-and-place with CoppeliaSim-simulated face mask detection using YOLOv8 and OpenCV.",
+      description: "Wrote the firmware for a team-built 4-DOF robotic arm with a closed-loop PID-controlled gripper, combining precision pick-and-place with CoppeliaSim-simulated face mask detection using YOLOv8 and OpenCV.",
       theAsk: "Accurately execute robotic pick-and-place on a 6-cube grid while managing actuator power draw and complex spatial trajectories. Separately, simulate face mask detection and robotic handling in CoppeliaSim.",
-      theResult: "Achieved reliable, collision-free movement via anti-brownout sequential logic and a custom PID gripper controller. Successfully simulated face mask detection and picking in CoppeliaSim.",
-      techStack: ["ESP32", "PID Control", "MATLAB", "D-H Kinematics", "SolidWorks", "CoppeliaSim", "YOLOv8", "OpenCV"],
-      skills: ["ESP32", "PID Control", "MATLAB Kinematics", "SolidWorks", "CoppeliaSim", "Computer Vision"],
+      theResult: "Achieved reliable, collision-free movement via anti-brownout sequential logic and a tuned PID gripper controller. Successfully simulated face mask detection and picking in CoppeliaSim.",
+      techStack: ["ESP32", "PID Control", "SolidWorks", "CoppeliaSim", "YOLOv8", "OpenCV"],
+      skills: ["ESP32", "PID Control", "SolidWorks", "CoppeliaSim", "Computer Vision"],
       repo: "",
       image: "/media/PickPlace-RoboticArm-preview.jpeg",
       sections: [
         {
           title: "Electrical Architecture & Anti-Brownout Logic",
-          text: "Designed a split-power electrical topology to isolate the ESP32 logic from high-current servo inrush spikes. Implemented sequential logic to manage the power draw of multiple actuators and prevent system resets.",
+          text: "Contributed to the team's split-power electrical topology that isolates the ESP32 logic from high-current servo inrush spikes. Implemented sequential logic to manage the power draw of multiple actuators and prevent system resets.",
           media: [
             { type: "image", src: "/media/pick-place/schematic.png", caption: "Electrical Schematic" },
             { type: "image", src: "/media/pick-place/component-view.png", caption: "Component View" }
           ]
         },
         {
-          title: "Custom PID Gripper",
-          text: "Fabricated a custom DC-motor driven gripper equipped with linear potentiometer feedback. Programmed a closed-loop PID controller with deadband thresholds to ensure firm, gentle grasping of objects without crushing them.",
+          title: "PID Gripper Tuning",
+          text: "The team built the custom DC-motor driven gripper with linear potentiometer feedback. Tuned its closed-loop PID controller with deadband thresholds to ensure firm, gentle grasping of objects without crushing them.",
           media: [
             { type: "image", src: "/media/pick-place/custom-gripper.jpeg", caption: "Potentiometer Gripper" }
           ]
         },
         {
-          title: "Kinematics & Trajectory Generation",
-          text: "Pre-calculated all spatial trajectories in MATLAB using Denavit-Hartenberg (D-H) kinematics. Translated these mathematical coordinate models into discrete, executable firmware instructions for the ESP32.",
+          title: "Firmware & Multi-Axis Interpolation",
+          text: "Wrote the firmware for the entire robot, including synchronized multi-axis interpolation for the servo motors plus the wiring and routing to the ESP32.",
           media: [
-            { type: "image", src: "/media/pick-place/cad-model.png", caption: "CAD Model & Kinematics" }
+            { type: "image", src: "/media/pick-place/cad-model.png", caption: "CAD Model" }
           ]
         },
         {
