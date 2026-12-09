@@ -39,8 +39,8 @@ B.Sc. in Mechatronics Engineering — Graduated: July 2026
 
 **Pick and Place Robotic Arm & Custom Gripper Control** *(Apr 2026 – May 2026)*
 
-- **Custom Gripper & Closed-Loop PID Control:** Engineered a custom robotic gripper mechanism driven by an open-loop DC motor. Implemented a closed-loop PID control system utilizing potentiometer feedback for precise position regulation and motor control.
-- **Motion Profiling & Kinematics:** Developed synchronized multi-axis interpolation algorithms for the robot's servo motors, ensuring fast, smooth, and vibration-free movement profiles.
+- **Robot Firmware & Gripper PID Control:** Wrote the firmware for the whole 4-DOF arm, including the servo wiring and routing, and tuned the closed-loop PID controller on the team-built gripper using potentiometer feedback for precise position regulation and motor control.
+- **Motion Profiling & Multi-Axis Interpolation:** Developed synchronized multi-axis interpolation algorithms for the robot's servo motors, ensuring fast, smooth, and vibration-free movement profiles.
 - **Computer Vision Integration:** Integrated an OpenCV face mask detection model to demonstrate automated visual interaction and conditional pick-and-place execution.
 
 **Robotic Arm Trajectory Automation & Teleoperation** *(Nov 2025 – Dec 2025)*
